@@ -1,0 +1,14 @@
+<RCC>
+    <qresource prefix="/">
+        <file>icons/app.svg</file>
+        <file>icons/add.svg</file>
+        <file>icons/edit.svg</file>
+        <file>icons/remove.svg</file>
+        <file>icons/save.svg</file>
+        <file>icons/settings.svg</file>
+        <file>icons/export.svg</file>
+        <file>icons/import.svg</file>
+        <file>styles/style.qss</file>
+        <file>styles/style-dark.qss</file>
+    </qresource>
+</RCC>

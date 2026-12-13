@@ -1,0 +1,47 @@
+/* NoteKeeper light theme (loaded from .qrc resources) */
+
+QMainWindow, QDialog {
+    background-color: #f4f5f7;
+    color: #222222;
+}
+
+QMenuBar {
+    background-color: #ececec;
+}
+QMenuBar::item:selected {
+    background-color: #d9d9d9;
+}
+
+QToolBar {
+    background-color: #ececec;
+    border-bottom: 1px solid #d0d0d0;
+    spacing: 4px;
+}
+
+QStatusBar {
+    background-color: #ececec;
+}
+
+QListView {
+    background-color: #ffffff;
+    border: 1px solid #d0d0d0;
+    border-radius: 4px;
+}
+QListView::item {
+    padding: 4px;
+}
+QListView::item:selected {
+    background-color: #2f6fb0;
+    color: #ffffff;
+}
+
+QLineEdit, QComboBox, QPlainTextEdit, QTableView {
+    background-color: #ffffff;
+    border: 1px solid #c8c8c8;
+    border-radius: 3px;
+    padding: 3px;
+}
+
+QPushButton {
+    padding: 5px 12px;
+}
