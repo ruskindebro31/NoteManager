@@ -87,6 +87,8 @@ void NoteModel::clear()
 
 Note NoteModel::noteAt(int row) const
 {
+    // Инвариант: индекс должен быть в пределах списка (Q_ASSERT активен в Debug).
+    Q_ASSERT(row >= 0 && row < m_notes.size());
     if (row < 0 || row >= m_notes.size())
         return Note();
     return m_notes.at(row);

@@ -98,6 +98,8 @@ void NoteManager::addNote(const Note &note)
 
 void NoteManager::removeNoteAt(int row)
 {
+    // Инвариант: корректный индекс (Q_ASSERT — отладочная проверка).
+    Q_ASSERT(row >= 0 && row < m_model->count());
     if (row < 0 || row >= m_model->count())
         return;
     m_model->removeNote(row);
@@ -107,6 +109,7 @@ void NoteManager::removeNoteAt(int row)
 
 void NoteManager::updateNoteAt(int row, const Note &note)
 {
+    Q_ASSERT(row >= 0 && row < m_model->count());
     if (row < 0 || row >= m_model->count())
         return;
     Note n = note;
