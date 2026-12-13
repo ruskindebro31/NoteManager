@@ -37,6 +37,7 @@
 | Анимации | `SpinnerWidget` (QPropertyAnimation), плавные уведомления |
 | Многопоточность | `ImportWorker` + `QThread::moveToThread` (фоновый импорт с прогресс-баром) |
 | Сеть | `QuoteClient` (HTTP+JSON), `NoteSync` (UDP broadcast) |
+| Файловый менеджер | `FileBrowserDialog` (QFileSystemModel + QTreeView, копирование/удаление/переименование) |
 
 ## Технологии
 
@@ -59,6 +60,7 @@ Git. Использован новый синтаксис сигналов/сл�
 │   ├── notedelegate.h/.cpp     # кастомный делегат списка
 │   ├── noterepository.h/.cpp   # хранение в SQLite
 │   ├── mainwindow.h/.cpp       # главное окно
+│   ├── filebrowserdialog.h/.cpp  # файловый менеджер (QFileSystemModel)
 │   ├── notedialog.h/.cpp       # форма добавления/редактирования
 │   ├── settingsdialog.h/.cpp   # окно настроек (тема, автосохранение)
 │   ├── tagchartwidget.h/.cpp   # кастомный виджет QPainter
@@ -74,6 +76,8 @@ Git. Использован новый синтаксис сигналов/сл�
 │   └── styles/                 # QSS (светлая/тёмная тема)
 └── docs/
     ├── план-и-процесс.md       # план действий и ход выполнения (личный)
+    ├── план-и-процесс.docx     # то же в формате Word
+    ├── вопросы-защиты.md       # типовые вопросы и ответы к защите
     └── user-guide.md           # руководство пользователя
 ```
 
