@@ -1,6 +1,7 @@
 #include "mainwindow.h"
 
 #include "importworker.h"
+#include "filebrowserdialog.h"
 #include "notedelegate.h"
 #include "notedialog.h"
 #include "notefilterproxymodel.h"
@@ -194,6 +195,8 @@ void MainWindow::setupMenuBar()
     QMenu *viewMenu = menuBar()->addMenu(QStringLiteral("&Вид"));
     viewMenu->addAction(QStringLiteral("Таблица заметок (SQLite)"), this,
                         &MainWindow::showDatabaseView);
+    viewMenu->addAction(QStringLiteral("Файловый менеджер"), this,
+                        &MainWindow::showFileBrowser);
     viewMenu->addSeparator();
     viewMenu->addAction(m_settingsAction);
 
@@ -833,5 +836,11 @@ void MainWindow::showDatabaseView()
     layout->addWidget(view, 1);
     layout->addLayout(buttons);
 
+    dialog.exec();
+}
+
+void MainWindow::showFileBrowser()
+{
+    FileBrowserDialog dialog(this);
     dialog.exec();
 }

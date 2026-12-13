@@ -51,6 +51,7 @@ private slots:
     void openSettings();
     void showAbout();
     void showDatabaseView();
+    void showFileBrowser();
 
     // ── Поиск и фильтрация ────────────────────────────────────
     void onSearchTextChanged(const QString &text);

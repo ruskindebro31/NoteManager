@@ -48,6 +48,8 @@ qt_add_executable(NoteKeeper
     src/settingsdialog.cpp
     src/mainwindow.h
     src/mainwindow.cpp
+    src/filebrowserdialog.h
+    src/filebrowserdialog.cpp
     src/tagchartwidget.h
     src/tagchartwidget.cpp
     src/spinnerwidget.h
