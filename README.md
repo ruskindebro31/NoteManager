@@ -134,3 +134,7 @@ windeployqt --release build/Release/NoteKeeper.exe
 
 Скопирует необходимые DLL и плагины (платформы, SQLite, SVG-иконки) рядом с
 исполняемым файлом — приложение будет работать на машине без установленного Qt.
+Для переноса на «чистую» машину дополнительно установите **распространяемый
+пакет Visual C++** (Microsoft Visual C++ Redistributable) либо укажите
+`VCINSTALLDIR` перед запуском `windeployqt`, чтобы он скопировал `msvcp140.dll`
+и `vcruntime140.dll`.
