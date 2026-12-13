@@ -1,0 +1,136 @@
+# NoteKeeper — Менеджер заметок
+
+Сквозной проект по дисциплине **«Основы кроссплатформенного программирования»**.
+Тема: **Менеджер заметок** (вариант 1).
+
+> Форма выбора темы (КТ-1.1):
+> - **ФИО студента:** _________________________
+> - **Группа:** _________________________
+> - **Тема проекта:** Менеджер заметок
+> - **Краткое описание:** настольное приложение для ведения личных заметок с
+>   тегами, поиском, автосохранением и экспортом. Заметки хранятся в SQLite,
+>   поддерживается импорт/экспорт в JSON/XML/CSV/PDF и синхронизация по сети.
+> - **Основные сущности:** Заметка (заголовок, текст, теги, дата).
+> - **Предполагаемые функции:** CRUD, поиск по тегам и тексту, автосохранение,
+>   экспорт в PDF/JSON/XML/CSV, статистика по тегам, фоновая загрузка,
+>   HTTP-цитата дня, UDP-синхронизация, тёмная/светлая тема.
+
+---
+
+## Возможности
+
+| Модуль | Реализация |
+| --- | --- |
+| Главное окно | `QMainWindow` с меню, панелью инструментов и статус-баром |
+| Список сущностей (Model-View) | `QListView` + `NoteModel` (QAbstractListModel) + делегат `NoteDelegate` |
+| Форма добавления/редактирования | `NoteDialog` на `QFormLayout` с валидацией |
+| Поиск и фильтрация | `NoteFilterProxyModel` (по заголовку/тексту + по тегу) |
+| Хранение данных | SQLite через `NoteRepository` (QSqlDatabase/QSqlQuery) |
+| Экспорт/импорт | JSON, XML, CSV, PDF + импорт JSON и текстового файла |
+| Автосохранение | `QTimer` (настраиваемый интервал, по умолчанию 60 с) |
+| Горячие клавиши | `Ctrl+N` — новая, `Ctrl+S` — сохранить, `Ctrl+F` — поиск, `Del` — удалить |
+| Валидация ввода | `QIntValidator`, `NumericFilter` (eventFilter), проверка обязательных полей |
+| Логирование | `qInstallMessageHandler` → файл `log.txt` |
+| Кроссплатформенность | `QStandardPaths`, стандартные `QKeySequence`, CMake |
+| Дистрибутив | `windeployqt` (Windows), инструкция в README |
+| Кастомный виджет (QPainter) | `TagChartWidget` — диаграмма «заметки по тегам» |
+| Анимации | `SpinnerWidget` (QPropertyAnimation), плавные уведомления |
+| Многопоточность | `ImportWorker` + `QThread::moveToThread` (фоновый импорт с прогресс-баром) |
+| Сеть | `QuoteClient` (HTTP+JSON), `NoteSync` (UDP broadcast) |
+
+## Технологии
+
+Qt 6.5 (Core, Gui, Widgets, Sql, Network, Xml, PrintSupport), C++17, CMake 3.16+,
+Git. Использован новый синтаксис сигналов/слотов (указатели на методы и
+лямбда-слоты) — без устаревшего `SIGNAL`/`SLOT`.
+
+## Структура проекта
+
+```
+├── CMakeLists.txt              # система сборки
+├── README.md
+├── .gitignore
+├── src/
+│   ├── main.cpp                # точка входа + режим --smoke-test
+│   ├── note.h/.cpp             # сущность «Заметка» + JSON-сериализация
+│   ├── notemanager.h/.cpp      # ядро бизнес-логики (сигналы/слоты, автосохранение)
+│   ├── notemodel.h/.cpp        # QAbstractListModel (Model-View)
+│   ├── notefilterproxymodel.h/.cpp  # поиск/фильтрация
+│   ├── notedelegate.h/.cpp     # кастомный делегат списка
+│   ├── noterepository.h/.cpp   # хранение в SQLite
+│   ├── mainwindow.h/.cpp       # главное окно
+│   ├── notedialog.h/.cpp       # форма добавления/редактирования
+│   ├── settingsdialog.h/.cpp   # окно настроек (тема, автосохранение)
+│   ├── tagchartwidget.h/.cpp   # кастомный виджет QPainter
+│   ├── spinnerwidget.h/.cpp    # спиннер QPropertyAnimation
+│   ├── numericfilter.h/.cpp    # eventFilter (только цифры)
+│   ├── importworker.h/.cpp     # фоновый импорт (QThread)
+│   ├── quoteclient.h/.cpp      # HTTP-клиент + кэширование
+│   ├── notesync.h/.cpp         # UDP-синхронизация
+│   └── logger.h/.cpp           # логирование в файл
+├── resources/
+│   ├── resources.qrc
+│   ├── icons/                  # SVG-иконки
+│   └── styles/                 # QSS (светлая/тёмная тема)
+└── docs/
+    ├── план-и-процесс.md       # план действий и ход выполнения (личный)
+    └── user-guide.md           # руководство пользователя
+```
+
+## Сборка
+
+Требования: Qt 6.5+ (модули Core/Gui/Widgets/Sql/Network/Xml/PrintSupport),
+CMake 3.16+, компилятор с поддержкой C++17 (MSVC 2019+, GCC 9+, Clang 10+).
+
+### Windows (MSVC)
+
+```powershell
+cmake -S . -B build -G "Visual Studio 17 2022" -A x64 `
+      -DCMAKE_PREFIX_PATH="C:/Qt/6.5.3/msvc2019_64"
+cmake --build build --config Release
+```
+
+### Linux (GCC)
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
+      -DCMAKE_PREFIX_PATH=$HOME/Qt/6.5.3/gcc_64
+cmake --build build -j$(nproc)
+```
+
+Исполняемый файл: `build/Release/NoteKeeper.exe` (Windows) или
+`build/NoteKeeper` (Linux).
+
+## Запуск и данные
+
+При первом запуске приложение создаёт в папке данных
+(`QStandardPaths::AppDataLocation`) базу `notes.db` и журнал `log.txt`:
+
+- Windows: `%APPDATA%/NoteKeeper/NoteKeeper/`
+- Linux: `~/.local/share/NoteKeeper/NoteKeeper/`
+
+## Самопроверка ядра
+
+```powershell
+NoteKeeper.exe --smoke-test
+```
+
+Режим без GUI выполняет CRUD, сохранение/загрузку из SQLite и все виды
+экспорта, записывая результат в `smoke_result.txt` (код возврата 0 — успех).
+
+## Формат файла для фонового импорта
+
+Одна заметка на строку, поля разделены табуляцией (`\t`):
+
+```
+Заголовок<TAB>Текст заметки<TAB>тег1,тег2
+```
+
+## Дистрибутив (Windows)
+
+```powershell
+windeployqt --release build/Release/NoteKeeper.exe
+```
+
+Скопирует необходимые DLL и плагины (платформы, SQLite, SVG-иконки) рядом с
+исполняемым файлом — приложение будет работать на машине без установленного Qt.
