@@ -7,6 +7,10 @@
 """
 from docx import Document
 from docx.shared import Pt
+import os
+import sys
+
+OUT_DIR = sys.argv[1] if len(sys.argv) > 1 else "docs"
 
 
 def set_cell(cell, text, bold=False):
@@ -124,6 +128,8 @@ def build_report():
         ("9", "Предупреждения C4828 при сборке",
          "rcc встраивает путь к .qrc (кириллица в имени каталога) в CP1251; подавлено /wd4828"),
         ("10", "Консоль показывала логи «кракозябрами»", "Логи пишутся в UTF-8 корректно; искажение было только в выводе PowerShell"),
+        ("11", "NoteKeeper.exe из dist не запускался: «не обнаружена libcrypto-3-x64.dll»",
+         "Qt6Network требует OpenSSL, windeployqt его не копирует; добавлены libcrypto-3-x64.dll и libssl-3-x64.dll из Qt\\bin и deploy.ps1"),
     ]
     add_table(doc, ["№", "Проблема", "Решение"], problems)
 
@@ -148,7 +154,7 @@ def build_report():
         "расширение. Сборка чистая, ядро проверено smoke-тестом."
     )
 
-    doc.save("docs/план-и-процесс.docx")
+    doc.save(os.path.join(OUT_DIR, "план-и-процесс.docx"))
     print("план-и-процесс.docx created")
 
 
@@ -356,7 +362,7 @@ def build_defense():
         for q, a in qas:
             add_qa(doc, q, a)
 
-    doc.save("docs/вопросы-защиты.docx")
+    doc.save(os.path.join(OUT_DIR, "вопросы-защиты.docx"))
     print("вопросы-защиты.docx created")
 
 

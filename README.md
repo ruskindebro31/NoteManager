@@ -133,11 +133,23 @@ NoteKeeper.exe --smoke-test
 ## Дистрибутив (Windows)
 
 ```powershell
-windeployqt --release build/Release/NoteKeeper.exe
+.\deploy.ps1 -QtDir "C:\Qt\6.5.3\msvc2022_64"
 ```
 
-Скопирует необходимые DLL и плагины (платформы, SQLite, SVG-иконки) рядом с
-исполняемым файлом — приложение будет работать на машине без установленного Qt.
+Скрипт копирует `NoteKeeper.exe` в `dist\NoteKeeper`, запускает `windeployqt`
+(платформы, SQLite, SVG-иконки) и **докопирует OpenSSL** — `libcrypto-3-x64.dll`
+и `libssl-3-x64.dll`. Они нужны `Qt6Network.dll`, но `windeployqt` их не
+копирует; без них приложение падает с ошибкой «не обнаружена
+libcrypto-3-x64.dll».
+
+Вручную то же самое:
+
+```powershell
+windeployqt --release build/Release/NoteKeeper.exe
+copy "<Qt>\bin\libcrypto-3-x64.dll" dist\NoteKeeper\
+copy "<Qt>\bin\libssl-3-x64.dll"    dist\NoteKeeper\
+```
+
 Для переноса на «чистую» машину дополнительно установите **распространяемый
 пакет Visual C++** (Microsoft Visual C++ Redistributable) либо укажите
 `VCINSTALLDIR` перед запуском `windeployqt`, чтобы он скопировал `msvcp140.dll`
