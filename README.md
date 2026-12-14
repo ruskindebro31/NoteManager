@@ -86,11 +86,23 @@ Git. Использован новый синтаксис сигналов/сл�
 Требования: Qt 6.5+ (модули Core/Gui/Widgets/Sql/Network/Xml/PrintSupport),
 CMake 3.16+, компилятор с поддержкой C++17 (MSVC 2019+, GCC 9+, Clang 10+).
 
-### Windows (MSVC)
+В этом проекте Qt 6.5.3 установлен в `C:\Qt\6.5.3\msvc2022_64`, Qt Creator —
+в `C:\Qt\Tools\QtCreator\bin\qtcreator.exe`. Каталоги `bin` Qt, `C:\Qt\Tools\Ninja`
+и `C:\Qt\Tools\jom` добавлены в пользовательский `PATH`.
+
+### Qt Creator (рекомендуется)
+
+1. Запустить `C:\Qt\Tools\QtCreator\bin\qtcreator.exe`.
+2. **File → Open File or Project** → выбрать `CMakeLists.txt`.
+3. На странице **Configure Project** выбрать kit **Desktop** (MSVC 2022 64-bit,
+   Qt 6.5.3) и нажать **Configure Project**.
+4. Нажать зелёный треугольник **Run** (`Ctrl+R`).
+
+### Windows (MSVC) из командной строки
 
 ```powershell
 cmake -S . -B build -G "Visual Studio 17 2022" -A x64 `
-      -DCMAKE_PREFIX_PATH="C:/Qt/6.5.3/msvc2019_64"
+      -DCMAKE_PREFIX_PATH="C:/Qt/6.5.3/msvc2022_64"
 cmake --build build --config Release
 ```
 

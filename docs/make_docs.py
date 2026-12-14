@@ -101,8 +101,10 @@ def build_report():
 
     doc.add_heading("3. Процесс выполнения (кратко)", level=1)
     process = [
-        "Окружение. Qt 6.5.3 (MSVC 2022) найден на рабочем столе. Сборка через CMake 4.3 "
-        "+ генератор «Visual Studio 17 2022» (MSVC 19.44). Проверено пробной сборкой.",
+        "Окружение. Qt 6.5.3 (MSVC 2022) установлен в C:\\Qt\\6.5.3\\msvc2022_64, "
+        "Qt Creator 21 — в C:\\Qt\\Tools\\QtCreator, Ninja и jom — в C:\\Qt\\Tools. "
+        "Сборка через CMake 4.3 + «Visual Studio 17 2022» (MSVC 19.44) либо kit Qt Creator "
+        "(NMake Makefiles JOM). Проверено пробной сборкой.",
         "Архитектура. Данные — в NoteModel (QAbstractListModel), бизнес-логика — в NoteManager "
         "(QObject с сигналами/слотами и таймером автосохранения), хранение — в NoteRepository (SQLite).",
         "Реализация. Написаны все модули, ресурсы (SVG-иконки, QSS-темы), проект собран без "
@@ -130,6 +132,8 @@ def build_report():
         ("10", "Консоль показывала логи «кракозябрами»", "Логи пишутся в UTF-8 корректно; искажение было только в выводе PowerShell"),
         ("11", "NoteKeeper.exe из dist не запускался: «не обнаружена libcrypto-3-x64.dll»",
          "Qt6Network требует OpenSSL, windeployqt его не копирует; добавлены libcrypto-3-x64.dll и libssl-3-x64.dll из Qt\\bin и deploy.ps1"),
+        ("12", "Qt 6 и Qt Creator стояли не в стандартном C:\\Qt (рабочий стол и Downloads); Qt Creator не видел Qt, в kit'ах не было Ninja/jom",
+         "Перенесены в C:\\Qt\\6.5.3\\msvc2022_64 и C:\\Qt\\Tools\\QtCreator; bin Qt, Ninja и jom добавлены в PATH; Qt Creator определил Qt и привязал к kit'ам; сборка NMake+JOM проверена"),
     ]
     add_table(doc, ["№", "Проблема", "Решение"], problems)
 
