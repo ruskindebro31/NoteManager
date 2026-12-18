@@ -48,7 +48,8 @@ Git. Использован новый синтаксис сигналов/сл�
 ## Структура проекта
 
 ```
-├── CMakeLists.txt              # система сборки
+├── CMakeLists.txt              # система сборки (основная, ЛР 16)
+├── NoteKeeper.pro              # qmake-сборка (эквивалент .pro → CMake)
 ├── README.md
 ├── .gitignore
 ├── src/
@@ -119,6 +120,25 @@ cmake -S . -B build-ninja -G Ninja -DCMAKE_BUILD_TYPE=Release `
       -DCMAKE_PREFIX_PATH="C:/Qt/6.5.3/msvc2022_64"
 cmake --build build-ninja
 ```
+
+### qmake (`NoteKeeper.pro`)
+
+У проекта есть и qmake-сборка — `NoteKeeper.pro` (эквивалент `CMakeLists.txt`;
+ЛР 16 — `.pro` переписан на CMake). Из окружения `vcvarsall.bat amd64`:
+
+```powershell
+$env:PATH = "C:\Qt\6.5.3\msvc2022_64\bin;C:\Qt\Tools\jom;" + $env:PATH
+qmake NoteKeeper.pro
+jom
+.\NoteKeeper.exe
+```
+
+> При кириллическом пути `сквозной проект` qmake-сборка работает **in-source**
+> (из папки проекта) или с теневым каталогом **внутри** проекта (например,
+> `build-qmake`). Теневая сборка во внешнем каталоге (как делает Qt Creator
+> по умолчанию для `.pro`) ломается: `rcc` получает путь с `???`.
+> Поэтому в Qt Creator открывайте `CMakeLists.txt` (kit с Ninja), а `.pro`
+> используйте для qmake из командной строки.
 
 ### Linux (GCC)
 

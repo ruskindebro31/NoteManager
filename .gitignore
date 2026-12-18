@@ -13,6 +13,14 @@ CMakeLists.txt.user
 CMakeLists.txt.user.*
 .qmake.stash
 .qtc_clangd/
+.qtcreator/
+
+# ── Артефакты qmake (NoteKeeper.pro) ───────────────────────────
+Makefile
+Makefile.*
+release/
+debug/
+object_script.*
 
 # ── Сгенерированные файлы moc / ui / rcc ───────────────────────
 moc_*
