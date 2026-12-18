@@ -94,9 +94,15 @@ CMake 3.16+, компилятор с поддержкой C++17 (MSVC 2019+, GCC
 
 1. Запустить `C:\Qt\Tools\QtCreator\bin\qtcreator.exe`.
 2. **File → Open File or Project** → выбрать `CMakeLists.txt`.
-3. На странице **Configure Project** выбрать kit **Desktop** (MSVC 2022 64-bit,
-   Qt 6.5.3) и нажать **Configure Project**.
+3. На странице **Configure Project** выбрать kit **Desktop (Qt 6.5.3, MSVC 2022 64-bit)**
+   и нажать **Configure Project**.
 4. Нажать зелёный треугольник **Run** (`Ctrl+R`).
+
+> Kit использует генератор **Ninja**: он корректно работает с кириллическим путём
+> `C:\Users\vacba\Desktop\сквозной проект`. Генератор NMake/JOM в этом пути падает
+> на тестовой компиляции CMake (`cl.exe` не читает кириллицу в response-файле),
+> поэтому не переключайте kit на NMake/JOM. Альтернатива — держать проект в
+> ASCII-пути (например, `C:\projects\NoteKeeper`).
 
 ### Windows (MSVC) из командной строки
 
@@ -104,6 +110,14 @@ CMake 3.16+, компилятор с поддержкой C++17 (MSVC 2019+, GCC
 cmake -S . -B build -G "Visual Studio 17 2022" -A x64 `
       -DCMAKE_PREFIX_PATH="C:/Qt/6.5.3/msvc2022_64"
 cmake --build build --config Release
+```
+
+Либо с Ninja (из окружения `vcvarsall.bat amd64`):
+
+```powershell
+cmake -S . -B build-ninja -G Ninja -DCMAKE_BUILD_TYPE=Release `
+      -DCMAKE_PREFIX_PATH="C:/Qt/6.5.3/msvc2022_64"
+cmake --build build-ninja
 ```
 
 ### Linux (GCC)

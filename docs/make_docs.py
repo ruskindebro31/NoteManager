@@ -134,6 +134,8 @@ def build_report():
          "Qt6Network требует OpenSSL, windeployqt его не копирует; добавлены libcrypto-3-x64.dll и libssl-3-x64.dll из Qt\\bin и deploy.ps1"),
         ("12", "Qt 6 и Qt Creator стояли не в стандартном C:\\Qt (рабочий стол и Downloads); Qt Creator не видел Qt, в kit'ах не было Ninja/jom",
          "Перенесены в C:\\Qt\\6.5.3\\msvc2022_64 и C:\\Qt\\Tools\\QtCreator; bin Qt, Ninja и jom добавлены в PATH; Qt Creator определил Qt и привязал к kit'ам; сборка NMake+JOM проверена"),
+        ("13", "Qt Creator не собирал проект: CMake падал на тестовой компиляции из-за кириллического пути «сквозной проект» + генератор NMake/JOM",
+         "Kit переключён на генератор Ninja (проверено: конфигурация и сборка из этого пути проходят); в README добавлено предупреждение"),
     ]
     add_table(doc, ["№", "Проблема", "Решение"], problems)
 
